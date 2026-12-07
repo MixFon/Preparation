@@ -1,0 +1,18 @@
+# Вывод скриптов с данными сервера (IP, machine-id, журналы)
+vps-inventory.txt
+*-log.txt
+post-reboot.txt
+
+# Подробности сервера (IP, поддомены, сервисы) — только локально
+*.private.md
+
+# Локальные настройки Claude Code
+.claude/settings.local.json
+.claude/.cc-writes
+
+# Hugo
+/public/
+/resources/_gen/
+.hugo_build.lock
+
+.DS_Store
