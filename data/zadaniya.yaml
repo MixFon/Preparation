@@ -1,0 +1,23 @@
+# Структура профильного ЕГЭ по математике (по демоверсии ФИПИ).
+# Перед экзаменом сверить с актуальной демоверсией на fipi.ru.
+# chast: 1 — краткий ответ, 2 — развёрнутое решение; ball — максимальный первичный балл.
+list:
+  - { nomer: 1,  chast: 1, ball: 1, title: "Планиметрия" }
+  - { nomer: 2,  chast: 1, ball: 1, title: "Векторы" }
+  - { nomer: 3,  chast: 1, ball: 1, title: "Стереометрия" }
+  - { nomer: 4,  chast: 1, ball: 1, title: "Начала теории вероятностей" }
+  - { nomer: 5,  chast: 1, ball: 1, title: "Вероятности сложных событий" }
+  - { nomer: 6,  chast: 1, ball: 1, title: "Простейшие уравнения" }
+  - { nomer: 7,  chast: 1, ball: 1, title: "Вычисления и преобразования" }
+  - { nomer: 8,  chast: 1, ball: 1, title: "Производная и первообразная" }
+  - { nomer: 9,  chast: 1, ball: 1, title: "Задачи с прикладным содержанием" }
+  - { nomer: 10, chast: 1, ball: 1, title: "Текстовые задачи" }
+  - { nomer: 11, chast: 1, ball: 1, title: "Графики функций" }
+  - { nomer: 12, chast: 1, ball: 1, title: "Наибольшее и наименьшее значение функции" }
+  - { nomer: 13, chast: 2, ball: 2, title: "Уравнения" }
+  - { nomer: 14, chast: 2, ball: 3, title: "Стереометрическая задача" }
+  - { nomer: 15, chast: 2, ball: 2, title: "Неравенства" }
+  - { nomer: 16, chast: 2, ball: 2, title: "Финансовая математика" }
+  - { nomer: 17, chast: 2, ball: 3, title: "Планиметрическая задача" }
+  - { nomer: 18, chast: 2, ball: 4, title: "Задача с параметром" }
+  - { nomer: 19, chast: 2, ball: 4, title: "Числа и их свойства" }

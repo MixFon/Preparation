@@ -1,0 +1,21 @@
+{{/* Сетка всех заданий ЕГЭ из data/zadaniya.yaml.
+     Задание со своей страницей — ссылка, без страницы — серая карточка «скоро». */}}
+{{- $pages := slice -}}
+{{- with site.GetPage "/zadaniya" }}{{ $pages = .RegularPages }}{{ end -}}
+{{- range $chast := slice 1 2 }}
+<h2>Часть {{ $chast }} <small class="muted">— {{ if eq $chast 1 }}краткий ответ{{ else }}развёрнутое решение{{ end }}</small></h2>
+<ol class="grid">
+  {{- range where hugo.Data.zadaniya.list "chast" $chast }}
+  {{- $z := . }}
+  {{- $found := where $pages "Params.nomer" $z.nomer }}
+  <li class="card{{ if not $found }} card--soon{{ end }}">
+    {{- if $found }}{{ range first 1 $found }}<a href="{{ .RelPermalink }}">{{ end }}{{ else }}<div>{{ end }}
+      <span class="card__num">{{ $z.nomer }}</span>
+      <span class="card__title">{{ $z.title }}
+        <span class="card__meta">{{ $z.ball }} {{ if eq $z.ball 1 }}балл{{ else }}балла{{ end }}{{ if not $found }} · скоро{{ end }}</span>
+      </span>
+    {{ if $found }}</a>{{ else }}</div>{{ end }}
+  </li>
+  {{- end }}
+</ol>
+{{- end }}

@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="logo" href="{{ "/" | relURL }}">ЕГЭ<span>·</span>математика</a>
+    <nav>
+      {{- range site.Menus.main }}
+      <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) (and $.Section (eq (printf "/%s/" $.Section) .URL)) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+  </div>
+</header>

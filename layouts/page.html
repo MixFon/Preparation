@@ -1,0 +1,29 @@
+{{ define "main" }}
+<article class="page">
+  {{- with .Params.nomer }}
+  <div class="badge">Задание {{ . }}{{ with $.Params.ball }} · {{ . }} {{ if eq . 1 }}балл{{ else }}балла{{ end }}{{ end }}</div>
+  {{- end }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+
+  {{- with .Params.teoriya }}
+  <aside class="related"><strong>Нужная теория:</strong>
+    {{ range $i, $t := . }}{{ with site.GetPage (printf "/teoriya/%s" $t) }}{{ if $i }}, {{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end }}
+  </aside>
+  {{- end }}
+
+  {{- if .Params.toc }}
+  <nav class="toc"><strong>Содержание</strong>{{ .TableOfContents }}</nav>
+  {{- end }}
+
+  {{ .Content }}
+
+  {{- with .Params.nomer }}
+  {{- $pages := $.CurrentSection.RegularPages }}
+  <nav class="pager">
+    {{- with where $pages "Params.nomer" (sub . 1) }}{{ range first 1 . }}<a href="{{ .RelPermalink }}">← {{ .Params.nomer }}. {{ .Title }}</a>{{ end }}{{ else }}<span></span>{{ end }}
+    {{- with where $pages "Params.nomer" (add . 1) }}{{ range first 1 . }}<a href="{{ .RelPermalink }}">{{ .Params.nomer }}. {{ .Title }} →</a>{{ end }}{{ end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

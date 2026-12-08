@@ -1,0 +1,2 @@
+{{- /* Решение под спойлером. open="true" — раскрыто сразу (для разобранных примеров). */ -}}
+<details class="reshenie"{{ if eq (.Get "open") "true" }} open{{ end }}><summary>Решение</summary><div>{{ .Inner | .Page.RenderString (dict "display" "block") }}</div></details>

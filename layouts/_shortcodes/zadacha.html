@@ -1,0 +1,18 @@
+{{- /*
+  Задача с условием, необязательным ответом и вложенным решением.
+    {{< zadacha n="1" otvet="4" >}}
+    Решите уравнение $5^{x-7} = \frac{1}{125}$.
+    {{< reshenie >}} ... {{< /reshenie >}}
+    {{< /zadacha >}}
+  Параметры: n — номер, title — свой заголовок («Пример 1»), otvet — ответ (скрыт под спойлером).
+*/ -}}
+{{- $title := "Задача" -}}
+{{- with .Get "n" }}{{ $title = printf "Задача %v" . }}{{ end -}}
+{{- with .Get "title" }}{{ $title = . }}{{ end -}}
+<div class="zadacha">
+<div class="zadacha__head">{{ $title }}</div>
+<div class="zadacha__body">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>
+{{- with .Get "otvet" }}
+<details class="otvet"><summary>Ответ</summary><div>{{ . | $.Page.RenderString }}</div></details>
+{{- end }}
+</div>

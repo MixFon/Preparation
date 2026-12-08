@@ -1,0 +1,2 @@
+{{- /* Выделенный блок: {{< vazhno >}}...{{< /vazhno >}}, type="warn" — предупреждение. */ -}}
+<div class="callout callout--{{ .Get "type" | default "info" }}">{{ .Inner | .Page.RenderString (dict "display" "block") }}</div>

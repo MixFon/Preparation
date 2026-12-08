@@ -1,0 +1,9 @@
+{{- /* Формулы из $...$ / $$...$$ превращаются в HTML+MathML при сборке (KaTeX внутри Hugo). */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") "throwOnError" true -}}
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- errorf "Ошибка в формуле «%s»: %s. См. %s" $.Inner . $.Position -}}
+  {{- else -}}
+    {{- .Value -}}
+  {{- end -}}
+{{- end -}}
